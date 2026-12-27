@@ -17,6 +17,6 @@ def splits(name,rows):
         if bad: print('    ',bad,got,'|',t)
     print(f'{name}: {ok}/{len(rows)} all parts right')
 if __name__=='__main__':
-    for n in ('','2'):
+    for n in ('','2','3'):
         moments('fresh moments'+n,[l.rstrip('\n').split('\t') for l in open(f'tests/moments{n}.tsv',encoding='utf8')])
         splits('fresh titles split'+n,[(l[0],[tuple(x.split('=',1)) for x in l[1:]]) for l in (x.rstrip('\n').split('\t') for x in open(f'tests/splits{n}.tsv',encoding='utf8'))])

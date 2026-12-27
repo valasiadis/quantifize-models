@@ -65,6 +65,7 @@ class Reader(nn.Module):
 m=Reader()
 def pad(es):
     n=min(MAX,max(len(e.ids) for e in es)); return torch.tensor([(e.ids[:n]+[1]*n)[:n] for e in es]),torch.tensor([([1]*min(n,len(e.ids))+[0]*n)[:n] for e in es])
+BY=[[x for x in made if max(range(3),key=x[1].__getitem__)==i] for i in range(3)]
 def batch(n=48):
     es,k,p=[],[],[]
     for _ in range(n):
@@ -77,7 +78,7 @@ def batch(n=48):
                 c=[q for q in at[a:b] if q!='sep']; lab.append(-100 if a==b else PARTS.index(max(set(c),key=c.count)) if c else 0)
             es.append(e); k.append((0.,0.,0.)); p.append(lab)
         else:
-            t,q=r.choice(made) if u<.86 else T.moment(l,r,names[l])
+            t,q=r.choice(r.choices(BY,[4,4,2])[0]) if u<.86 else T.moment(l,r,names[l])
             if norm(t) in held: t,q='Quiz','unclear'
             if r.random()<.08: t=t.lower() if r.random()<.6 else t.upper()
             es.append(tok.encode(t)); k.append(q if isinstance(q,tuple) else tuple(float(q==z) for z in KINDS)); p.append([])
