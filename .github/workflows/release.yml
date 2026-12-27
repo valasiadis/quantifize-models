@@ -1,0 +1,21 @@
+# Publishes a title model when its tag is pushed (release.py makes it). Nothing is signed here: the files come signed.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that it's ours and whole
+        run: |
+          python3 verify.py release "$GITHUB_REF_NAME"
+      # The files go up to a draft first: the latest release is never half there.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --latest --title "Title model ${GITHUB_REF_NAME#v}" --notes "The model that reads calendar titles in quantifize. The app downloads it by itself; there's nothing to install. Based on multilingual-e5-small (MIT license)."

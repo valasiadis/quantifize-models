@@ -7,7 +7,8 @@ It is trained on made-up titles only (`data/`), never on anybody's feeds. German
 
 - `data/`: how the training titles are made and checked. `train.py`, `evaluate.py`, `reader.py`: training, testing, reading.
 - `tests/`: the titles it is tested with, made up too.
-- `release.py`: puts a signed release together. The app takes only what's signed with our key.
+- `release.py`: puts a signed release together and tags it; pushing the tag publishes it (`.github/workflows/release.yml`,
+  after `verify.py`). The app takes only what's signed with our key, `signing-key.pub`.
 
 It is based on [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT license), cut down to the
 pieces German and English need.
