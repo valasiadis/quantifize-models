@@ -1,0 +1,54 @@
+same	Regelungstechnik 2	Regelungstechnik II
+same	Regelungstechnik 2	RT 2
+same	Regelungstechnik 2	RegTech 2
+same	Regelungstechnik 2 - Digitale Regelung	Regelungstechnik 2
+same	Strömungsmechanik 1	StröMe 1
+same	Strömungsmechanik 1	Stroemungsmechanik 1
+same	Grundzüge der Volkswirtschaft 1	Grundzüge der VWL 1
+same	Physiologie 3 (für Studierende der Zahnmedizin)	Physiologie 3
+same	Physiologie 3	Physio 3
+same	Messtechnisches Praktikum 2	Messtechnisches Praktikum 2 25s
+same	Messtechnisches Praktikum 2	Messtechnisches Praktikum 2 SoSe 2026
+same	Theoretische Informatik 1	ThI 1
+same	Theoretische Informatik 1	TheoInf 1
+same	Diskrete Strukturen	Diskrete Strukturen WS 25/26
+same	Softwaretechnik 1 - Entwurf und Test	SWT 1
+same	Differential Equations 2	Diff Eq 2
+same	Differential Equations 2	Differential Equations II
+same	Microeconomics 1	Micro 1
+same	Computer Architecture	Comp Arch
+same	Human Anatomy 1 (for Nurses)	Human Anatomy I
+same	Signal Processing 2 - Filters and Spectra	Signal Processing 2
+same	Software Engineering 1	SoftEng 1
+different	Regelungstechnik 2	Regelungstechnik 1
+different	Regelungstechnik 2	RT 3
+different	Regelungstechnik 2	Reaktionstechnik 2
+different	Strömungsmechanik 1	Strömungsmechanik 2
+different	Strömungsmechanik 1	Festkörpermechanik 1
+different	Mechatronik 1	Mechanik 1
+different	Physiologie 3	Psychologie 3
+different	Theoretische Informatik 1	Technische Informatik 1
+different	Theoretische Informatik 1	TechInf 1
+different	Theoretische Informatik 1	Theoretische Philosophie 1
+different	Messtechnisches Praktikum 2	Messtechnisches Praktikum 3 25s
+different	Messtechnisches Praktikum 2	Elektronisches Praktikum 2
+different	Elektrochemie	Elektrodynamik
+different	Bildverarbeitung - Grundlagen	Bildverarbeitung - Maschinelles Sehen
+different	Stochastik 1	Statistik 1
+different	Grundlagen der Optik 1 - Strahlen	Grundlagen der Akustik 1 - Wellen
+different	Microeconomics 1	Macroeconomics 1
+different	Microeconomics 1	Macro 1
+different	Differential Equations 2	Difference Equations 2
+different	Differential Equations 2	Differential Geometry 2
+different	Computer Architecture	Computer Graphics
+different	Human Anatomy 1	Human Geography 1
+different	Signal Processing 2	Signal Processing 3
+different	Software Engineering 1	Software Testing 1
+different	Medieval History	Modern History
+different	Regelungstechnik II	Regelungstechnik III
+unclear	Regelungstechnik	Regelungstechnik 2
+unclear	Strömungsmechanik	StröMe 1
+unclear	Praktikum Optik 2	Optik 2
+unclear	Bildverarbeitung	Bildverarbeitung - Maschinelles Sehen
+unclear	Differential Equations	Differential Equations 2
+unclear	Computer Architecture Lab	Computer Architecture

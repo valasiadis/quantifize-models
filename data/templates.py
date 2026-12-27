@@ -1,7 +1,11 @@
 """Training examples put together from parts: exact labels for a title's parts, and more wordings for moments."""
 import random,re
+try: from .pairs import semester
+except ImportError: from pairs import semester
 TYPES={'de':['VO','UE','TU','PR','SE','KG','VU','Vorlesung','Übung','Tutorium','Praktikum','Seminar','Großgruppenübung','Kleingruppenübung','Hörsaalübung','Globalübung','Rechenübung','Kolloquium','Repetitorium','Labor','Projekt','Blockseminar','Zentralübung'],
 'en':['Lecture','Exercise','Tutorial','Lab','Seminar','Practical','Laboratory','Recitation','Workshop','Discussion','Studio','Problem Class','LEC','LAB','TUT','SEM','Colloquium','Lecture and Exercise']}
+# Short forms a title is written out with: part of the model, the apps have no such list
+WRITTEN={'VO':'Vorlesung','UE':'Übung','TU':'Tutorium','PR':'Praktikum','SE':'Seminar','VU':'Vorlesung und Übung','LEC':'Lecture','LAB':'Lab','SEM':'Seminar','TUT':'Tutorial'}
 SHORT=['VO','UE','TU','PR','SE','KG','VU']
 EXTRA={'de':['Zwischentest {n}','Probeklausur {n}','Probeklausur','Klausur','Lernstandskontrolle {n}','Klausureinsicht','Fragestunde','Nachholtermin','Testat {n}','Kurztest {n}','Gastvortrag','Abschlusspräsentation','Sondertermin','Einführungsveranstaltung','Zusatztermin','eTest {n}','Teilklausur {n}','Wiederholung'],
 'en':['Midterm','Midterm exam','Final exam','Quiz {n}','Mock exam','Test {n}','Guest talk','Review session','Make-up session','Final presentation','Introduction session','Exam {n}','Q&A','Extra session']}
@@ -23,15 +27,27 @@ def clean(c,l,r):
     if not re.search(r'\d|\b[IVX]+\b|[-–:(]',c):
         if r.random()<.5: c+=' '+r.choice(['1','2','3','4','I','II','III'])
     return c
+AIM={'de':['für Wiederholende','für Fortgeschrittene','für Anfänger','für Nebenfächler','für das Lehramt','für höhere Semester','zur Prüfungsvorbereitung','zur Vertiefung','mit Anwesenheitspflicht','für internationale Studierende','in Präsenz','für Zweithörer'],
+'en':['for beginners','for advanced students','for returning students','for exam preparation','for international students','in person','for transfer students']}
 def split(c,l,r,other):
     """[(text, label)]: a title with its parts; labels: course type group code extra other"""
     c=clean(c,l,r); T=lambda:r.choice(TYPES[l]); long=lambda:r.choice([t for t in TYPES[l] if t not in SHORT and not t.isupper()])
     if r.random()<.1: c+=(' - ' if r.random()<.6 else ': ')+other[:45].strip(' .-')
     if r.random()<.08: c+=' ('+(r.choice(['für Studierende der ','für ']) if l=='de' else 'for ')+r.choice(['Biologen','Ingenieure','Mathematik','Informatik','Elektrotechnik','Wirtschaft'] if l=='de' else ['Engineers','Biologists','Non-majors','Economists'])+')'
     s=[]; add=lambda t,k: s.append((t,k))
-    if r.random()<.3: add(code(l,r),'code'); add(r.choice([' ',' ',' ',': ',' - ']),'sep')
+    if r.random()<.4: add(code(l,r),'code'); add(r.choice([' ',' ',' ',': ',' - ']),'sep')
     ex=r.choice(EXTRA[l]).format(n=r.randint(1,9)) if r.random()<.25 else None; k=r.random()
     std=lambda: add('Standardgruppe','other') if l=='de' and r.random()<.5 else add(group(l,r),'group')
+    if r.random()<.07: # a class for somebody, the course in brackets
+        add(long(),'type'); add(' ','sep'); add(r.choice(AIM[l]),'other'); add(' (','sep'); add(c,'course'); add(')','sep')
+        if r.random()<.6: add(' ','sep'); add(r.choice(SHORT) if l=='de' else T(),'type'); add(', ','sep'); std()
+        return s
+    if r.random()<.14: # learning platforms: (VO) name, with the semester; or just the name and it
+        if r.random()<.65: a,b=r.choice(['()','()','[]']); add(a,'sep'); add(r.choice(SHORT) if l=='de' else T(),'type'); add(b+' ','sep')
+        add(c,'course'); u=r.random()
+        if u<.6: add(r.choice([' ',' ',' - ',', ']),'sep'); add(semester(l,r),'other')
+        elif u<.75: a,b=r.choice(['()','--']); add(' '+a+(' ' if a=='-' else ''),'sep'); add(long(),'type'); b==')' and add(')','sep')
+        return s
     if k<.03 and l=='de': # a name that starts with its kind of class, and the kind again as a code
         a,b=r.choice([('Seminar','SE'),('Praktikum','PR'),('Projekt','PR'),('Kolloquium','KG')]); add(a+' '+c,'course'); add(' ','sep'); add(b,'type'); add(', ','sep'); std()
     elif k<.32 and l=='de': # campus systems: name - kind CODE, group

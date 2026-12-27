@@ -1,0 +1,50 @@
+same	Fertigungstechnik 2	Fertigungstechnik II
+same	Fertigungstechnik 2	FertTech 2
+same	Fertigungstechnik 2 - Umformen	Fertigungstechnik 2
+same	Wahrscheinlichkeitstheorie 1	Wahrscheinlichkeitstheorie 1 26s
+same	Wahrscheinlichkeitstheorie 1	WTheorie 1
+same	Allgemeine Botanik 1	AllgBot 1
+same	Allgemeine Botanik 1 (für Lehramt)	Allgemeine Botanik I
+same	Kommunikationsnetze 2	KommNetze 2
+same	Kommunikationsnetze 2	Kommunikationsnetze 2 WiSe 2026/27
+same	Rechnungswesen 1	ReWe 1
+same	Übersetzerbau	Uebersetzerbau
+same	Heat Transfer 1	Heat Transfer I
+same	Heat Transfer 1	HeatTrans 1
+same	Cell Biology 2	Cell Bio 2
+same	Cell Biology 2 (for Nursing)	Cell Biology 2 Spring 2027
+same	Computer Networks	Comp. Networks
+same	Constitutional Law 1	ConLaw 1
+same	Political Theory 2 - Modern Thinkers	Political Theory II
+different	Fertigungstechnik 2	Fertigungstechnik 3
+different	Fertigungstechnik 2	FertTech 1
+different	Fertigungstechnik 2	Fördertechnik 2
+different	Fertigungstechnik 2	Festigkeitslehre 2
+different	Wahrscheinlichkeitstheorie 1	Wissenschaftstheorie 1
+different	Allgemeine Botanik 1	Allgemeine Zoologie 1
+different	Allgemeine Botanik 1	AllgZoo 1
+different	Kommunikationsnetze 2	Kommunikationspsychologie 2
+different	Kommunikationsnetze 2	KommPsy 2
+different	Rechnungswesen 1	Rechtswissenschaft 1
+different	Kristallographie	Kartographie
+different	Hydraulik 1	Hydrologie 1
+different	Anorganische Chemie 2	Organische Chemie 2
+different	Makromolekulare Chemie	Makroökonomie
+different	Heat Transfer 1	Mass Transfer 1
+different	Heat Transfer 1	HeatTrans 2
+different	Cell Biology 2	Cell Biology 1
+different	Cell Biology 2	Soil Biology 2
+different	Computer Networks	Computer Vision
+different	Constitutional Law 1	Contract Law 1
+different	Constitutional Law 1	Constitutional History 1
+different	Political Theory 2	Political Economy 2
+different	Analytic Geometry 1	Algebraic Geometry 1
+different	Integral Calculus 2	Integral Equations 2
+different	Metallurgy	Meteorology
+different	Epidemiology 1	Epistemology 1
+unclear	Fertigungstechnik	Fertigungstechnik 2
+unclear	Rechnungswesen	Rechnungswesen 1
+unclear	Labor Hydraulik 1	Hydraulik 1
+unclear	Heat Transfer	Heat Transfer 1
+unclear	Cell Biology Lab 2	Cell Biology 2
+unclear	Kristallographie	Kristallographie - Beugungsmethoden

@@ -6,10 +6,16 @@ class Reader:
     def __init__(s,d,file='reader.int8.onnx',threads=2):
         o=ort.SessionOptions(); o.intra_op_num_threads=threads; s.m=ort.InferenceSession(f'{d}/{file}',o,providers=['CPUExecutionProvider']); s.t=Tokenizer.from_file(d+'/tokenizer.json'); s.c=json.load(open(d+'/model.json')); s.sure=s.c.get('sure',0.0)
     def run(s,title):
-        e=s.t.encode(title); n=s.c['maxTokens']; i=np.array([e.ids[:n]]); k,p=s.m.run(None,{'input_ids':i,'attention_mask':np.ones_like(i)}); return e,k[0],p[0]
+        e=s.t.encode(title); n=s.c['maxTokens']; i=np.array([e.ids[:n]]); k,p=s.m.run(['kind','part'],{'input_ids':i,'attention_mask':np.ones_like(i)}); return e,k[0],p[0]
     def kind(s,title):
         "(kind, how sure); 'unclear' when not sure enough"
         k=s.run(title)[1]; q=np.exp(k-k.max()); q/=q.sum(); b=int(q.argmax()); return (s.c['kinds'][b] if q[b]>=s.sure else 'unclear'),float(q[b]),s.c['kinds'][b]
+    def same(s,a,b):
+        "whether two course names mean the same course: ('same', 'different' or 'unclear', how likely each is); both ways round"
+        q=np.zeros(3)
+        for x,y in ((a,b),(b,a)):
+            i=np.array([s.t.encode(x,y).ids[:s.c['pairTokens']]]); k=s.m.run(['same'],{'input_ids':i,'attention_mask':np.ones_like(i)})[0][0]; k=np.exp(k-k.max()); q+=k/k.sum()/2
+        b=int(q.argmax()); return (s.c['same'][b] if q[b]>=.9 else 'unclear'),dict(zip(s.c['same'],q.round(3).tolist()))
     def parts(s,title):
         "[(part, text)] in the title's order, whole words only"
         e,_,p=s.run(title); at=[None]*len(title)
