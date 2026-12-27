@@ -1,0 +1,41 @@
+{
+ "format": 1,
+ "version": "0.3.0",
+ "same": [
+  "same",
+  "different",
+  "unclear"
+ ],
+ "pairTokens": 96,
+ "kinds": [
+  "opening",
+  "deadline",
+  "unclear"
+ ],
+ "parts": [
+  "other",
+  "course",
+  "type",
+  "group",
+  "code",
+  "extra"
+ ],
+ "maxTokens": 48,
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sure": 0.9,
+ "written": {
+  "VO": "Vorlesung",
+  "UE": "Übung",
+  "TU": "Tutorium",
+  "PR": "Praktikum",
+  "SE": "Seminar",
+  "VU": "Vorlesung und Übung",
+  "LEC": "Lecture",
+  "LAB": "Lab",
+  "SEM": "Seminar",
+  "TUT": "Tutorial"
+ }
+}
