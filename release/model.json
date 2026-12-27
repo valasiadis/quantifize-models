@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "version": "0.2.0",
+ "kinds": [
+  "opening",
+  "deadline",
+  "unclear"
+ ],
+ "parts": [
+  "other",
+  "course",
+  "type",
+  "group",
+  "code",
+  "extra"
+ ],
+ "maxTokens": 48,
+ "languages": [
+  "de",
+  "en"
+ ],
+ "sure": 0.9
+}

@@ -1,0 +1,28 @@
+{
+ "models": [
+  {
+   "format": 1,
+   "version": "0.2.0",
+   "files": [
+    {
+     "name": "model.json",
+     "path": "download/v0.2.0/model.json",
+     "size": 239,
+     "sha256": "c7869e7f634de37bee353e2b3873b67116620ccca2c54544bbfe92aa94e005c6"
+    },
+    {
+     "name": "tokenizer.json",
+     "path": "download/v0.2.0/tokenizer.json",
+     "size": 1390378,
+     "sha256": "c4d1592b264f9a74a2473bd694826b011f85dbf99e42db51d783913e2d8b85ce"
+    },
+    {
+     "name": "reader.int8.onnx",
+     "path": "download/v0.2.0/reader.int8.onnx",
+     "size": 34361312,
+     "sha256": "965f50d2b0851a253b8cae4c3509bcbc12151cb8028f7f4bec0da41030c15604"
+    }
+   ]
+  }
+ ]
+}
